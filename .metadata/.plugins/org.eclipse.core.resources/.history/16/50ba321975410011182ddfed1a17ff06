@@ -1,0 +1,38 @@
+package com.example.demo.service;
+
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.stereotype.Service;
+
+@Service
+public class AIService {
+	private final ChatClient chatClient;
+
+	public AIService(ChatClient.Builder builder) {
+		super();
+		this.chatClient = builder.build();
+	}
+	 public String generateProductDescription(String name, String category, String spces) {
+
+	        String prompt = """
+	            Generate a professional e-commerce product description.
+
+	            Product Name: %s
+	            Category: %s
+	            Features: %s
+
+	            Rules:
+	            - Keep it under 80 words
+	            - Make it engaging and clear
+	            - Highlight key features
+	            - No fake claims
+	            """.formatted(name, category, spces);
+
+	        return chatClient.prompt()
+	                .user(prompt)
+	                .call()
+	                .content();
+	    }
+	}
+	
+
+}

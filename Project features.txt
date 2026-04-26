@@ -1,0 +1,11 @@
+1. Striclty follows industry standards
+2. ApiResponseDTO  wrapper class is used to wrap the api responses and provide standardized response
+3. Generics is used in ApiResponseDTO class to set datatype at runtime
+4. Programming to an Interface : Not creating service class directly rather creating an interface of it and implementing that interface
+5. Used builder pattern to create objects 
+6. Based on layered structure : Controller->Service->Repository
+7. Global Exception handling is used with @RestControllerAdvice 
+8. Pagination used for product and order
+9. Used BCryptPasswordEncoder to encode passwords in the database
+10. RBAC is there
+11. Spring AI is used to auto-generate product descriptions using spces

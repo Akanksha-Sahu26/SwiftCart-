@@ -1,0 +1,72 @@
+package com.example.demo.service;
+
+import java.util.List;
+
+import com.example.demo.dto.request.PlaceOrderRequestDTO;
+import com.example.demo.dto.request.UpdateOrderStatusRequestDto;
+import com.example.demo.dto.response.OrderResponseDto;
+import com.example.demo.dto.response.PageResponseDTO;
+import com.example.demo.entity.Order;
+import com.example.demo.exception.InvalidOperationException;
+
+public class OrderServiceImpl implements OrderService{
+
+	@Override
+	public OrderResponseDto placeOrder(PlaceOrderRequestDTO dto) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public OrderResponseDto getOrderById(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public OrderResponseDto getOrderByOrderNumber(String orderNumber) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<OrderResponseDto> getOrdersByUserId(Long userId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public PageResponseDTO<OrderResponseDto> getAllOrdersPaginated(int page, int size, String sortDir) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<OrderResponseDto> getOrdersByStatus(String status) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public OrderResponseDto updateOrderStatus(Long orderId, UpdateOrderStatusRequestDto dto) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public OrderResponseDto cancelOrder(Long orderId, String reason) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	private void restoreStock(String currentStatus,String newStatus)
+	{
+		if(Order.STATUS_CONFIRMED.equals(currentStatus))
+		{
+			if(!Order.STATUS_CANCELLED.equals(newStatus))
+			{
+				throw InvalidOperationException("This transition cannot be done");
+			}
+		}
+	}
+
+}
